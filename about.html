@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="aboutTitle">Despre COVID-19</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 data-i18n="aboutTitle">Despre COVID-19</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" data-i18n="navHome">Acasă</a></li>
+                <li><a href="about.html" data-i18n="navAbout">Despre COVID-19</a></li>
+            </ul>
+        </nav>
+        <div id="header-controls">
+            <div id="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="toggle-dark">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+            <div id="lang-select">
+                <select id="language-picker">
+                    <option value="ro">RO</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="fade-in">
+            <h2 data-i18n="aboutWhat">Ce este COVID-19?</h2>
+            <p data-i18n="aboutWhatText">COVID-19 este o boală infecțioasă cauzată de virusul SARS-CoV-2. Se transmite de la o persoană la alta, în principal prin picături respiratorii. Simptomele variază de la ușoare la severe și includ febră, tuse, dificultăți de respirație și pierderea mirosului sau gustului.</p>
+        </section>
+
+        <section class="fade-in">
+            <h2 data-i18n="aboutProtect">Cum te poți proteja?</h2>
+            <ul>
+                <li data-i18n="aboutMask">Poartă mască în spațiile aglomerate.</li>
+                <li data-i18n="aboutHands">Spală-te frecvent pe mâini cu apă și săpun.</li>
+                <li data-i18n="aboutContact">Evita contactul apropiat cu persoane bolnave.</li>
+                <li data-i18n="aboutDistance">Respectă distanțarea socială.</li>
+                <li data-i18n="aboutVaccine">Vaccinează-te pentru protecție suplimentară.</li>
+            </ul>
+        </section>
+
+        <section class="fade-in">
+            <h2 data-i18n="aboutVaccineTitle">Despre vaccinuri</h2>
+            <p data-i18n="aboutVaccineText">Vaccinurile împotriva COVID-19 s-au dovedit a fi eficiente în prevenirea formelor grave ale bolii. Vaccinurile aprobate, precum cele de la Pfizer-BioNTech, Moderna și Johnson & Johnson, au fost testate riguros și s-au dovedit sigure pentru populație.</p>
+        </section>
+    </main>
+
+    <!-- Buton Back to Top -->
+    <button id="back-to-top" title="Revină sus">⬆</button>
+    <script src="script.js"></script>
+</body>
+</html>

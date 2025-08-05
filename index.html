@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">COVID-19 Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1 data-i18n="mainTitle">COVID-19 Tracker 🦠</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-i18n="navHome">Acasă</a></li>
+        <li><a href="about.html" data-i18n="navAbout">Despre COVID-19</a></li>
+      </ul>
+    </nav>
+    <div id="header-controls">
+      <div id="theme-toggle">
+        <label class="switch">
+          <input type="checkbox" id="toggle-dark" />
+          <span class="slider round"></span>
+        </label>
+      </div>
+      <div id="lang-select">
+        <select id="language-picker">
+          <option value="ro">RO</option>
+          <option value="en">EN</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sectiune combinata -->
+    <div class="stats-and-test-container">
+      <!-- Statistici -->
+      <section id="global-stats" class="fade-in">
+        <h2 data-i18n="statsTitle">Statistici COVID-19</h2>
+        <label for="country-select" data-i18n="selectLabel">Selectează o țară:</label>
+        <select id="country-select">
+          <option value="global" data-i18n="globalOption">Global</option>
+        </select>
+
+        <div id="stats-container">
+          <p class="stat-cases"><strong data-i18n="cases">Cazuri:</strong> <span id="cases">Loading...</span></p>
+          <p class="stat-deaths"><strong data-i18n="deaths">Decese:</strong> <span id="deaths">Loading...</span></p>
+          <p class="stat-recovered"><strong data-i18n="recovered">Recuperați:</strong> <span id="recovered">Loading...</span></p>
+        </div>
+
+        <canvas id="covid-chart" width="400" height="200"></canvas>
+      </section>
+
+      <!-- Test simptomatic -->
+      <section id="symptom-checker" class="fade-in">
+        <h2 data-i18n="symptomTitle">Test Simptomatic COVID-19</h2>
+        <form id="symptom-form">
+          <label><input type="checkbox" value="2" /> <span data-i18n="symptomFever">Febră</span></label>
+          <label><input type="checkbox" value="2" /> <span data-i18n="symptomCough">Tuse seacă</span></label>
+          <label><input type="checkbox" value="3" /> <span data-i18n="symptomBreath">Dificultăți de respirație</span></label>
+          <label><input type="checkbox" value="1" /> <span data-i18n="symptomMuscle">Dureri musculare</span></label>
+          <label><input type="checkbox" value="1" /> <span data-i18n="symptomFatigue">Oboseală</span></label>
+          <label><input type="checkbox" value="2" /> <span data-i18n="symptomLoss">Pierderea gustului/mirosului</span></label>
+          <label><input type="checkbox" value="1" /> <span data-i18n="symptomNausea">Greață sau diaree</span></label>
+        </form>
+
+        <div id="result-container">
+          <div id="score-bar"><div id="score-fill"></div></div>
+          <p id="risk-level">Completează testul...</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Hartă -->
+    <section id="map-container" class="fade-in">
+      <h2 data-i18n="mapTitle">Hartă COVID-19</h2>
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <!-- Buton Back to Top -->
+  <button id="back-to-top" title="Revină sus">⬆</button>
+
+  <!-- Scriptul principal -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
